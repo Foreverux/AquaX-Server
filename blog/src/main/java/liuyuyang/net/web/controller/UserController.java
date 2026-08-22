@@ -31,7 +31,7 @@ public class UserController {
 
     @PatchMapping
     @ApiOperation("编辑管理员")
-    @ApiOperationSupport(author = "刘宇阳 | liuyuyang1024@yeah.net", order = 4)
+    @ApiOperationSupport(author = "蒋庆 | 2455452294@qq.com", order = 4)
     public Result<String> editUserData(@RequestBody @Valid EditUserInfoDTO user) {
         userService.editUserData(user);
         return Result.success();
@@ -39,7 +39,7 @@ public class UserController {
 
     @GetMapping("/info")
     @ApiOperation("获取当前登录的管理员信息")
-    @ApiOperationSupport(author = "刘宇阳 | liuyuyang1024@yeah.net", order = 5)
+    @ApiOperationSupport(author = "蒋庆 | 2455452294@qq.com", order = 5)
     @NoTokenRequired
     public Result<UserVO> getUserData(String token) {
         User user = userService.getUserInfo(token);
@@ -50,7 +50,7 @@ public class UserController {
 
     @PostMapping("/login")
     @ApiOperation("管理员登录")
-    @ApiOperationSupport(author = "刘宇阳 | liuyuyang1024@yeah.net", order = 8)
+    @ApiOperationSupport(author = "蒋庆 | 2455452294@qq.com", order = 8)
     @RateLimit(tokens = 5, duration = 60, message = "登录尝试过于频繁，请 60 秒后再试")
     public Result<Map<String, Object>> login(@RequestBody @Valid UserLoginDTO user) {
         Map<String, Object> result = userService.login(user);
@@ -59,7 +59,7 @@ public class UserController {
 
     @PatchMapping("/pass")
     @ApiOperation("修改管理员密码")
-    @ApiOperationSupport(author = "刘宇阳 | liuyuyang1024@yeah.net", order = 9)
+    @ApiOperationSupport(author = "蒋庆 | 2455452294@qq.com", order = 9)
     public Result<String> editPass(@RequestBody @Valid EditUserPassDTO data) {
         userService.editUserPass(data);
         return Result.success("密码修改成功");
@@ -68,7 +68,7 @@ public class UserController {
     // 后续删掉
     @GetMapping("/check")
     @ApiOperation("校验当前管理员Token是否有效")
-    @ApiOperationSupport(author = "刘宇阳 | liuyuyang1024@yeah.net", order = 10)
+    @ApiOperationSupport(author = "蒋庆 | 2455452294@qq.com", order = 10)
     public Result<String> checkToken() {
         userService.checkToken();
         return Result.success();
@@ -78,7 +78,7 @@ public class UserController {
     @RateLimit
     @GetMapping("/author")
     @ApiOperation("获取作者信息")
-    @ApiOperationSupport(author = "刘宇阳 | liuyuyang1024@yeah.net", order = 11)
+    @ApiOperationSupport(author = "蒋庆 | 2455452294@qq.com", order = 11)
     public Result<AuthorVO> getAuthor() {
         User user = userService.getById(1);
         AuthorVO author = new AuthorVO();

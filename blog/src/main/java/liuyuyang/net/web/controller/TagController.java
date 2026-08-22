@@ -35,7 +35,7 @@ public class TagController {
 
     @PostMapping
     @ApiOperation("新增标签")
-    @ApiOperationSupport(author = "刘宇阳 | liuyuyang1024@yeah.net", order = 1)
+    @ApiOperationSupport(author = "蒋庆 | 2455452294@qq.com", order = 1)
     public Result<String> addTagData(@RequestBody @Validated(ValidationGroups.Create.class) TagFormDTO tagFormDTO) {
         tagFormDTO.setId(null);
         tagService.addTagData(tagFormDTO);
@@ -44,7 +44,7 @@ public class TagController {
 
     @DeleteMapping("/{id}")
     @ApiOperation("删除标签")
-    @ApiOperationSupport(author = "刘宇阳 | liuyuyang1024@yeah.net", order = 2)
+    @ApiOperationSupport(author = "蒋庆 | 2455452294@qq.com", order = 2)
     public Result<String> delTagData(@PathVariable Integer id) {
         tagService.delTagData(id);
         return Result.success();
@@ -52,7 +52,7 @@ public class TagController {
 
     @DeleteMapping("/batch")
     @ApiOperation("批量删除标签")
-    @ApiOperationSupport(author = "刘宇阳 | liuyuyang1024@yeah.net", order = 3)
+    @ApiOperationSupport(author = "蒋庆 | 2455452294@qq.com", order = 3)
     public Result<String> batchDelTagData(@RequestBody @NotEmpty(message = "ID列表不能为空") List<Integer> ids) {
         tagService.batchDelTagData(ids);
         return Result.success();
@@ -60,7 +60,7 @@ public class TagController {
 
     @PatchMapping
     @ApiOperation("编辑标签")
-    @ApiOperationSupport(author = "刘宇阳 | liuyuyang1024@yeah.net", order = 4)
+    @ApiOperationSupport(author = "蒋庆 | 2455452294@qq.com", order = 4)
     public Result<String> editTagData(@RequestBody @Validated(ValidationGroups.Update.class) TagFormDTO tagFormDTO) {
         tagService.editTagData(tagFormDTO);
         return Result.success();
@@ -70,7 +70,7 @@ public class TagController {
     @RateLimit
     @GetMapping("/{id}")
     @ApiOperation("获取标签")
-    @ApiOperationSupport(author = "刘宇阳 | liuyuyang1024@yeah.net", order = 5)
+    @ApiOperationSupport(author = "蒋庆 | 2455452294@qq.com", order = 5)
     public Result<TagVO> getTagData(@PathVariable Integer id) {
         TagVO data = tagService.getTagData(id);
         return Result.success(data);
@@ -80,7 +80,7 @@ public class TagController {
     @RateLimit
     @GetMapping
     @ApiOperation(value = "获取标签列表")
-    @ApiOperationSupport(author = "刘宇阳 | liuyuyang1024@yeah.net", order = 6)
+    @ApiOperationSupport(author = "蒋庆 | 2455452294@qq.com", order = 6)
     public Result<Map<String, Object>> getTagList(TagFilterDTO tagFilterDTO) {
         Page<TagVO> list = tagService.getTagList(tagFilterDTO);
         Map<String, Object> result = Paging.filter(list);
@@ -91,7 +91,7 @@ public class TagController {
     @RateLimit
     @GetMapping("/{id}/articles")
     @ApiOperation("获取标签关联的文章列表")
-    @ApiOperationSupport(author = "刘宇阳 | liuyuyang1024@yeah.net", order = 7)
+    @ApiOperationSupport(author = "蒋庆 | 2455452294@qq.com", order = 7)
     public Result<Map<String, Object>> getTagArticleList(@PathVariable Integer id, PageDTO pageDTO) {
         Page<ArticleVO> list = tagService.getTagArticleList(id, pageDTO);
         Map<String, Object> result = Paging.filter(list);

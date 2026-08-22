@@ -35,7 +35,7 @@ public class CommentController {
     @RateLimit
     @PostMapping
     @ApiOperation("新增评论")
-    @ApiOperationSupport(author = "刘宇阳 | liuyuyang1024@yeah.net", order = 1)
+    @ApiOperationSupport(author = "蒋庆 | 2455452294@qq.com", order = 1)
     public Result<String> addCommentData(@RequestBody @Validated(ValidationGroups.Create.class) CommentFormDTO commentFormDTO) throws Exception {
         commentFormDTO.setId(null);
         commentService.addCommentData(commentFormDTO);
@@ -44,7 +44,7 @@ public class CommentController {
 
     @DeleteMapping("/{id}")
     @ApiOperation("删除评论")
-    @ApiOperationSupport(author = "刘宇阳 | liuyuyang1024@yeah.net", order = 2)
+    @ApiOperationSupport(author = "蒋庆 | 2455452294@qq.com", order = 2)
     public Result<String> delCommentData(@PathVariable Integer id) {
         commentService.delCommentData(id);
         return Result.success();
@@ -52,7 +52,7 @@ public class CommentController {
 
     @DeleteMapping("/batch")
     @ApiOperation("批量删除评论")
-    @ApiOperationSupport(author = "刘宇阳 | liuyuyang1024@yeah.net", order = 3)
+    @ApiOperationSupport(author = "蒋庆 | 2455452294@qq.com", order = 3)
     public Result<String> batchDelCommentData(@RequestBody @NotEmpty(message = "ID列表不能为空") List<Integer> ids) {
         commentService.batchDelCommentData(ids);
         return Result.success();
@@ -60,7 +60,7 @@ public class CommentController {
 
     @PatchMapping
     @ApiOperation("编辑评论")
-    @ApiOperationSupport(author = "刘宇阳 | liuyuyang1024@yeah.net", order = 4)
+    @ApiOperationSupport(author = "蒋庆 | 2455452294@qq.com", order = 4)
     public Result<String> editCommentData(@RequestBody @Validated(ValidationGroups.Update.class) CommentFormDTO commentFormDTO) {
         commentService.editCommentData(commentFormDTO);
         return Result.success();
@@ -70,7 +70,7 @@ public class CommentController {
     @RateLimit
     @GetMapping("/{id}")
     @ApiOperation("获取评论")
-    @ApiOperationSupport(author = "刘宇阳 | liuyuyang1024@yeah.net", order = 5)
+    @ApiOperationSupport(author = "蒋庆 | 2455452294@qq.com", order = 5)
     public Result<CommentVO> getCommentData(@PathVariable Integer id) {
         CommentVO data = commentService.getCommentData(id);
         return Result.success(data);
@@ -80,7 +80,7 @@ public class CommentController {
     @RateLimit
     @GetMapping
     @ApiOperation(value = "获取评论列表")
-    @ApiOperationSupport(author = "刘宇阳 | liuyuyang1024@yeah.net", order = 6)
+    @ApiOperationSupport(author = "蒋庆 | 2455452294@qq.com", order = 6)
     public Result<Map<String, Object>> getCommentList(CommentFilterDTO linkFilterDTO) {
         return Result.success(Paging.filter(commentService.getCommentList(linkFilterDTO)));
     }
@@ -89,14 +89,14 @@ public class CommentController {
     @RateLimit
     @GetMapping("/article/{articleId}")
     @ApiOperation("获取指定文章中所有评论")
-    @ApiOperationSupport(author = "刘宇阳 | liuyuyang1024@yeah.net", order = 7)
+    @ApiOperationSupport(author = "蒋庆 | 2455452294@qq.com", order = 7)
     public Result<Map<String, Object>> getArticleCommentList(@PathVariable Integer articleId, PageDTO pageDTO) {
         return Result.success(Paging.filter(commentService.getArticleCommentList(articleId, pageDTO)));
     }
 
     @PatchMapping("/audit/{id}")
     @ApiOperation("审核指定评论")
-    @ApiOperationSupport(author = "刘宇阳 | liuyuyang1024@yeah.net", order = 8)
+    @ApiOperationSupport(author = "蒋庆 | 2455452294@qq.com", order = 8)
     public Result<String> auditCommentData(@PathVariable Integer id) {
         commentService.auditCommentData(id);
         return Result.success();

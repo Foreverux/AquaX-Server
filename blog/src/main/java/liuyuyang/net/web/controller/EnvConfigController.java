@@ -27,7 +27,7 @@ public class EnvConfigController {
     private EnvConfigService envConfigService;
 
     @ApiOperation("获取环境配置列表")
-    @ApiOperationSupport(author = "刘宇阳 | liuyuyang1024@yeah.net", order = 1)
+    @ApiOperationSupport(author = "蒋庆 | 2455452294@qq.com", order = 1)
     @GetMapping("/list")
     public Result<List<EnvConfig>> list() {
         List<EnvConfig> data = envConfigService.list();
@@ -35,7 +35,7 @@ public class EnvConfigController {
     }
 
     @ApiOperation("根据ID获取环境配置")
-    @ApiOperationSupport(author = "刘宇阳 | liuyuyang1024@yeah.net", order = 2)
+    @ApiOperationSupport(author = "蒋庆 | 2455452294@qq.com", order = 2)
     @GetMapping("/{id}")
     public Result<EnvConfig> getById(
             @ApiParam(value = "环境配置ID", required = true, example = "1") @PathVariable Integer id) {
@@ -44,7 +44,7 @@ public class EnvConfigController {
     }
 
     @ApiOperation("根据名称获取环境配置")
-    @ApiOperationSupport(author = "刘宇阳 | liuyuyang1024@yeah.net", order = 3)
+    @ApiOperationSupport(author = "蒋庆 | 2455452294@qq.com", order = 3)
     @GetMapping("/name/{name}")
     public Result<EnvConfig> getByName(
             @ApiParam(value = "配置名称", required = true, example = "database_config") @PathVariable String name) {
@@ -53,7 +53,7 @@ public class EnvConfigController {
     }
 
     @ApiOperation("根据ID获取配置")
-    @ApiOperationSupport(author = "刘宇阳 | liuyuyang1024@yeah.net", order = 4)
+    @ApiOperationSupport(author = "蒋庆 | 2455452294@qq.com", order = 4)
     @PatchMapping("/json/{id}")
     public Result<String> updateJsonValue(
             @ApiParam(value = "环境配置ID", required = true, example = "1") @PathVariable Integer id,
@@ -63,7 +63,7 @@ public class EnvConfigController {
     }
 
     @ApiOperation("根据ID更新配置")
-    @ApiOperationSupport(author = "刘宇阳 | liuyuyang1024@yeah.net", order = 6)
+    @ApiOperationSupport(author = "蒋庆 | 2455452294@qq.com", order = 6)
     @PatchMapping("/{id}/field/{fieldName}")
     public Result<String> updateJsonFieldValue(
             @ApiParam(value = "环境配置ID", required = true, example = "1") @PathVariable Integer id,
@@ -75,7 +75,7 @@ public class EnvConfigController {
 
     @NoTokenRequired
     @ApiOperation("获取公开的配置")
-    @ApiOperationSupport(author = "刘宇阳 | liuyuyang1024@yeah.net", order = 8)
+    @ApiOperationSupport(author = "蒋庆 | 2455452294@qq.com", order = 8)
     @GetMapping("/public_config")
     public Result<Map<String, Object>> getPublicConfig() {
         return Result.success(envConfigService.getPublicConfig());
@@ -83,7 +83,7 @@ public class EnvConfigController {
 
     @NoTokenRequired
     @ApiOperation("获取系统初始化状态")
-    @ApiOperationSupport(author = "刘宇阳 | liuyuyang1024@yeah.net", order = 9)
+    @ApiOperationSupport(author = "蒋庆 | 2455452294@qq.com", order = 9)
     @GetMapping("/is_system_init")
     public Result<Map<String, Object>> getSystemInitStatus() {
         EnvConfig envConfig = envConfigService.getByName("is_system_init");
@@ -103,7 +103,7 @@ public class EnvConfigController {
 
     @NoTokenRequired
     @ApiOperation("更新系统初始化状态")
-    @ApiOperationSupport(author = "刘宇阳 | liuyuyang1024@yeah.net", order = 10)
+    @ApiOperationSupport(author = "蒋庆 | 2455452294@qq.com", order = 10)
     @PostMapping("/is_system_init")
     public Result<String> updateSystemInitStatus() {
         EnvConfig envConfig = envConfigService.getByName("is_system_init");

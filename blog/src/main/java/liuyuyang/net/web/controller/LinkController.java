@@ -38,7 +38,7 @@ public class LinkController {
     @PostMapping
     @NoTokenRequired
     @ApiOperation("新增网站")
-    @ApiOperationSupport(author = "刘宇阳 | liuyuyang1024@yeah.net", order = 1)
+    @ApiOperationSupport(author = "蒋庆 | 2455452294@qq.com", order = 1)
     public Result<String> addLinkData(@RequestBody @Validated(ValidationGroups.Create.class) LinkFormDTO linkFormDTO, @RequestHeader(value = "Authorization", required = false) String token) throws Exception {
         linkFormDTO.setId(null);
         linkService.addLinkData(linkFormDTO, token);
@@ -47,7 +47,7 @@ public class LinkController {
 
     @DeleteMapping("/{id}")
     @ApiOperation("删除网站")
-    @ApiOperationSupport(author = "刘宇阳 | liuyuyang1024@yeah.net", order = 2)
+    @ApiOperationSupport(author = "蒋庆 | 2455452294@qq.com", order = 2)
     public Result<String> delLinkData(@PathVariable Integer id) {
         linkService.delLinkData(id);
         return Result.success();
@@ -55,7 +55,7 @@ public class LinkController {
 
     @DeleteMapping("/batch")
     @ApiOperation("批量删除网站")
-    @ApiOperationSupport(author = "刘宇阳 | liuyuyang1024@yeah.net", order = 3)
+    @ApiOperationSupport(author = "蒋庆 | 2455452294@qq.com", order = 3)
     public Result<String> batchDelLinkData(@RequestBody @NotEmpty(message = "ID列表不能为空") List<Integer> ids) {
         linkService.batchDelLinkData(ids);
         return Result.success();
@@ -63,7 +63,7 @@ public class LinkController {
 
     @PatchMapping
     @ApiOperation("编辑网站")
-    @ApiOperationSupport(author = "刘宇阳 | liuyuyang1024@yeah.net", order = 4)
+    @ApiOperationSupport(author = "蒋庆 | 2455452294@qq.com", order = 4)
     public Result<String> editLinkData(@RequestBody @Validated(ValidationGroups.Update.class) LinkFormDTO linkFormDTO) {
         linkService.editLinkData(linkFormDTO);
         return Result.success();
@@ -72,7 +72,7 @@ public class LinkController {
     @RateLimit
     @GetMapping("/{id}")
     @ApiOperation("获取网站")
-    @ApiOperationSupport(author = "刘宇阳 | liuyuyang1024@yeah.net", order = 5)
+    @ApiOperationSupport(author = "蒋庆 | 2455452294@qq.com", order = 5)
     public Result<LinkVO> getLinkData(@PathVariable Integer id) {
         LinkVO data = linkService.getLinkData(id);
         return Result.success(data);
@@ -82,7 +82,7 @@ public class LinkController {
     @NoTokenRequired
     @GetMapping
     @ApiOperation(value = "获取网站列表", notes = "不传 page/size 返回全部，传则分页（来自 filterVo）")
-    @ApiOperationSupport(author = "刘宇阳 | liuyuyang1024@yeah.net", order = 6)
+    @ApiOperationSupport(author = "蒋庆 | 2455452294@qq.com", order = 6)
     public Result<Map<String, Object>> getLinkList(LinkFilterDTO filterVo) {
         Page<LinkVO> data = linkService.getLinkList(filterVo);
         Map<String, Object> result = Paging.filter(data);
@@ -93,7 +93,7 @@ public class LinkController {
     @RateLimit
     @GetMapping("/type")
     @ApiOperation("获取网站类型列表")
-    @ApiOperationSupport(author = "刘宇阳 | liuyuyang1024@yeah.net", order = 7)
+    @ApiOperationSupport(author = "蒋庆 | 2455452294@qq.com", order = 7)
     public Result<List<LinkType>> getLinkTypeList() {
         List<LinkType> data = linkService.getLinkTypeList();
         return Result.success(data);
@@ -101,7 +101,7 @@ public class LinkController {
 
     @PatchMapping("/audit/{id}")
     @ApiOperation("审核指定网站")
-    @ApiOperationSupport(author = "刘宇阳 | liuyuyang1024@yeah.net", order = 8)
+    @ApiOperationSupport(author = "蒋庆 | 2455452294@qq.com", order = 8)
     public Result<String> auditLinkData(@PathVariable Integer id) {
         linkService.auditLinkData(id);
         return Result.success();
@@ -109,7 +109,7 @@ public class LinkController {
 
     @PatchMapping("/sort")
     @ApiOperation("网站拖拽排序（同类型内）")
-    @ApiOperationSupport(author = "刘宇阳 | liuyuyang1024@yeah.net", order = 9)
+    @ApiOperationSupport(author = "蒋庆 | 2455452294@qq.com", order = 9)
     public Result<String> sortLinkData(@RequestBody @Valid LinkSortDTO linkSortDTO) {
         linkService.sortLinkData(linkSortDTO);
         return Result.success();

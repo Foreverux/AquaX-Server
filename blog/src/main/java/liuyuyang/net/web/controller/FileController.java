@@ -51,7 +51,7 @@ public class FileController {
 
     @PostMapping
     @ApiOperation("文件上传")
-    @ApiOperationSupport(author = "刘宇阳 | liuyuyang1024@yeah.net", order = 1)
+    @ApiOperationSupport(author = "蒋庆 | 2455452294@qq.com", order = 1)
     public Result<FileUploadVO> addFileData(
             @ApiParam(value = "业务相对目录", required = true) @RequestParam String dir,
             @ApiParam(value = "待上传文件", required = true) @RequestParam MultipartFile[] files) throws IOException {
@@ -61,7 +61,7 @@ public class FileController {
 
     @DeleteMapping
     @ApiOperation("删除文件")
-    @ApiOperationSupport(author = "刘宇阳 | liuyuyang1024@yeah.net", order = 2)
+    @ApiOperationSupport(author = "蒋庆 | 2455452294@qq.com", order = 2)
     public Result<String> delFileData(
             @ApiParam(value = "文件 URL 或 key", required = true) @RequestParam String filePath) throws QiniuException {
         fileService.delFileData(filePath);
@@ -70,7 +70,7 @@ public class FileController {
 
     @DeleteMapping("/batch")
     @ApiOperation("批量删除文件")
-    @ApiOperationSupport(author = "刘宇阳 | liuyuyang1024@yeah.net", order = 3)
+    @ApiOperationSupport(author = "蒋庆 | 2455452294@qq.com", order = 3)
     public Result<String> batchDelFileData(@RequestBody @Valid FileBatchDeleteFormDTO dto) throws QiniuException {
         fileService.batchDelFileData(dto);
         return Result.success();
@@ -78,7 +78,7 @@ public class FileController {
 
     @GetMapping("/info")
     @ApiOperation("获取文件信息")
-    @ApiOperationSupport(author = "刘宇阳 | liuyuyang1024@yeah.net", order = 4)
+    @ApiOperationSupport(author = "蒋庆 | 2455452294@qq.com", order = 4)
     public Result<FileInfoVO> getFileData(
             @ApiParam(value = "文件 URL 或 key", required = true) @RequestParam String filePath) throws QiniuException {
         return Result.success(fileService.getFileData(filePath));
@@ -86,7 +86,7 @@ public class FileController {
 
     @GetMapping("/list")
     @ApiOperation("获取指定目录中的文件")
-    @ApiOperationSupport(author = "刘宇阳 | liuyuyang1024@yeah.net", order = 5)
+    @ApiOperationSupport(author = "蒋庆 | 2455452294@qq.com", order = 5)
     public Result<Map<String, Object>> getFileList(FileFilterDTO fileFilterDTO) throws QiniuException {
         Page<FileListItemVO> list = fileService.getFileList(fileFilterDTO);
         Map<String, Object> result = Paging.filter(list);
@@ -95,42 +95,42 @@ public class FileController {
 
     @GetMapping("/tree")
     @ApiOperation("获取文件目录树")
-    @ApiOperationSupport(author = "刘宇阳 | liuyuyang1024@yeah.net", order = 6)
+    @ApiOperationSupport(author = "蒋庆 | 2455452294@qq.com", order = 6)
     public Result<FileTreeVO> getFileTreeData() throws QiniuException {
         return Result.success(fileService.getFileTreeData());
     }
 
     @PostMapping("/dir")
     @ApiOperation("新增目录")
-    @ApiOperationSupport(author = "刘宇阳 | liuyuyang1024@yeah.net", order = 7)
+    @ApiOperationSupport(author = "蒋庆 | 2455452294@qq.com", order = 7)
     public Result<FileDirCreateVO> addFileDirData(@RequestBody @Valid FileDirCreateFormDTO dto) throws IOException {
         return Result.success(fileService.addFileDirData(dto));
     }
 
     @PatchMapping("/dir")
     @ApiOperation("重命名目录")
-    @ApiOperationSupport(author = "刘宇阳 | liuyuyang1024@yeah.net", order = 8)
+    @ApiOperationSupport(author = "蒋庆 | 2455452294@qq.com", order = 8)
     public Result<FileDirRenameVO> renameFileDirData(@RequestBody @Valid FileDirRenameFormDTO dto) throws QiniuException {
         return Result.success(fileService.renameFileDirData(dto));
     }
 
     @DeleteMapping("/dir")
     @ApiOperation("删除目录")
-    @ApiOperationSupport(author = "刘宇阳 | liuyuyang1024@yeah.net", order = 9)
+    @ApiOperationSupport(author = "蒋庆 | 2455452294@qq.com", order = 9)
     public Result<FileDirDeleteVO> delFileDirData(@RequestBody @Valid FileDirDeleteFormDTO dto) throws QiniuException {
         return Result.success(fileService.delFileDirData(dto));
     }
 
     @PostMapping("/compress")
     @ApiOperation("图片瘦身（七牛 pfop 异步）")
-    @ApiOperationSupport(author = "刘宇阳 | liuyuyang1024@yeah.net", order = 10)
+    @ApiOperationSupport(author = "蒋庆 | 2455452294@qq.com", order = 10)
     public Result<FileCompressVO> compressFileData(@RequestBody @Valid FileCompressFormDTO dto) {
         return Result.success(fileService.compressFileData(dto));
     }
 
     @GetMapping("/compress/task/{taskId}")
     @ApiOperation("查询单个瘦身任务状态")
-    @ApiOperationSupport(author = "刘宇阳 | liuyuyang1024@yeah.net", order = 11)
+    @ApiOperationSupport(author = "蒋庆 | 2455452294@qq.com", order = 11)
     public Result<FileCompressItemVO> queryCompressTask(
             @ApiParam(value = "七牛 pfop persistentId", required = true) @PathVariable String taskId) {
         return Result.success(fileService.queryCompressTask(taskId));
@@ -138,7 +138,7 @@ public class FileController {
 
     @PostMapping("/compress/tasks")
     @ApiOperation("批量查询瘦身任务状态")
-    @ApiOperationSupport(author = "刘宇阳 | liuyuyang1024@yeah.net", order = 12)
+    @ApiOperationSupport(author = "蒋庆 | 2455452294@qq.com", order = 12)
     public Result<List<FileCompressItemVO>> queryCompressTasks(@RequestBody @Valid FileCompressTaskQueryDTO dto) {
         return Result.success(fileService.queryCompressTasks(dto));
     }

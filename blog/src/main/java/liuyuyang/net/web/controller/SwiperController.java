@@ -33,7 +33,7 @@ public class SwiperController {
 
     @PostMapping
     @ApiOperation("新增轮播图")
-    @ApiOperationSupport(author = "刘宇阳 | liuyuyang1024@yeah.net", order = 1)
+    @ApiOperationSupport(author = "蒋庆 | 2455452294@qq.com", order = 1)
     public Result<String> addSwiperData(@RequestBody @Validated(ValidationGroups.Create.class) SwiperFormDTO swiperFormDTO) {
         swiperFormDTO.setId(null);
         swiperService.addSwiperData(swiperFormDTO);
@@ -42,7 +42,7 @@ public class SwiperController {
 
     @DeleteMapping("/{id}")
     @ApiOperation("删除轮播图")
-    @ApiOperationSupport(author = "刘宇阳 | liuyuyang1024@yeah.net", order = 2)
+    @ApiOperationSupport(author = "蒋庆 | 2455452294@qq.com", order = 2)
     public Result<String> delSwiperData(@PathVariable Integer id) {
         swiperService.delSwiperData(id);
         return Result.success();
@@ -50,7 +50,7 @@ public class SwiperController {
 
     @DeleteMapping("/batch")
     @ApiOperation("批量删除轮播图")
-    @ApiOperationSupport(author = "刘宇阳 | liuyuyang1024@yeah.net", order = 3)
+    @ApiOperationSupport(author = "蒋庆 | 2455452294@qq.com", order = 3)
     public Result<String> batchDelSwiperData(@RequestBody @NotEmpty(message = "ID列表不能为空") List<Integer> ids) {
         swiperService.batchDelSwiperData(ids);
         return Result.success();
@@ -58,7 +58,7 @@ public class SwiperController {
 
     @PatchMapping
     @ApiOperation("编辑轮播图")
-    @ApiOperationSupport(author = "刘宇阳 | liuyuyang1024@yeah.net", order = 4)
+    @ApiOperationSupport(author = "蒋庆 | 2455452294@qq.com", order = 4)
     public Result<String> editSwiperData(@RequestBody @Validated(ValidationGroups.Update.class) SwiperFormDTO swiperFormDTO) {
         swiperService.editSwiperData(swiperFormDTO);
         return Result.success();
@@ -68,7 +68,7 @@ public class SwiperController {
     @RateLimit
     @GetMapping
     @ApiOperation(value = "获取轮播图列表", notes = "不传 page/size 返回全部，传则分页")
-    @ApiOperationSupport(author = "刘宇阳 | liuyuyang1024@yeah.net", order = 5)
+    @ApiOperationSupport(author = "蒋庆 | 2455452294@qq.com", order = 5)
     public Result<Map<String, Object>> getSwiperList(SwiperFilterDTO swiperFilterDTO) {
         Page<SwiperVO> list = swiperService.getSwiperList(swiperFilterDTO);
         Map<String, Object> result = Paging.filter(list);
@@ -79,7 +79,7 @@ public class SwiperController {
     @RateLimit
     @GetMapping("/{id}")
     @ApiOperation("获取轮播图")
-    @ApiOperationSupport(author = "刘宇阳 | liuyuyang1024@yeah.net", order = 6)
+    @ApiOperationSupport(author = "蒋庆 | 2455452294@qq.com", order = 6)
     public Result<SwiperVO> getSwiperData(@PathVariable Integer id) {
         SwiperVO data = swiperService.getSwiperData(id);
         return Result.success(data);
@@ -87,7 +87,7 @@ public class SwiperController {
 
     @PatchMapping("/sort")
     @ApiOperation("轮播图拖拽排序")
-    @ApiOperationSupport(author = "刘宇阳 | liuyuyang1024@yeah.net", order = 7)
+    @ApiOperationSupport(author = "蒋庆 | 2455452294@qq.com", order = 7)
     public Result<String> sortSwiperData(@RequestBody @NotEmpty(message = "ID列表不能为空") List<Integer> ids) {
         swiperService.sortSwiperData(ids);
         return Result.success();

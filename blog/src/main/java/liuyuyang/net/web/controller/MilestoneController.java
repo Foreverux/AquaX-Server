@@ -33,7 +33,7 @@ public class MilestoneController {
 
     @PostMapping
     @ApiOperation("新增里程碑")
-    @ApiOperationSupport(author = "刘宇阳 | liuyuyang1024@yeah.net", order = 1)
+    @ApiOperationSupport(author = "蒋庆 | 2455452294@qq.com", order = 1)
     public Result<String> addMilestoneData(@RequestBody @Validated(ValidationGroups.Create.class) MilestoneFormDTO milestoneFormDTO) {
         milestoneFormDTO.setId(null);
         milestoneService.addMilestoneData(milestoneFormDTO);
@@ -42,7 +42,7 @@ public class MilestoneController {
 
     @DeleteMapping("/{id}")
     @ApiOperation("删除里程碑")
-    @ApiOperationSupport(author = "刘宇阳 | liuyuyang1024@yeah.net", order = 2)
+    @ApiOperationSupport(author = "蒋庆 | 2455452294@qq.com", order = 2)
     public Result<String> delMilestoneData(@PathVariable Integer id) {
         milestoneService.delMilestoneData(id);
         return Result.success();
@@ -50,7 +50,7 @@ public class MilestoneController {
 
     @DeleteMapping("/batch")
     @ApiOperation("批量删除里程碑")
-    @ApiOperationSupport(author = "刘宇阳 | liuyuyang1024@yeah.net", order = 3)
+    @ApiOperationSupport(author = "蒋庆 | 2455452294@qq.com", order = 3)
     public Result<String> batchDelMilestoneData(@RequestBody @NotEmpty(message = "ID列表不能为空") List<Integer> ids) {
         milestoneService.batchDelMilestoneData(ids);
         return Result.success();
@@ -58,7 +58,7 @@ public class MilestoneController {
 
     @PatchMapping
     @ApiOperation("编辑里程碑")
-    @ApiOperationSupport(author = "刘宇阳 | liuyuyang1024@yeah.net", order = 4)
+    @ApiOperationSupport(author = "蒋庆 | 2455452294@qq.com", order = 4)
     public Result<String> editMilestoneData(@RequestBody @Validated(ValidationGroups.Update.class) MilestoneFormDTO milestoneFormDTO) {
         milestoneService.editMilestoneData(milestoneFormDTO);
         return Result.success();
@@ -68,7 +68,7 @@ public class MilestoneController {
     @RateLimit
     @GetMapping
     @ApiOperation(value = "获取里程碑列表", notes = "不传 pageNum/pageSize 返回全部，传则分页")
-    @ApiOperationSupport(author = "刘宇阳 | liuyuyang1024@yeah.net", order = 5)
+    @ApiOperationSupport(author = "蒋庆 | 2455452294@qq.com", order = 5)
     public Result<Map<String, Object>> getMilestoneList(MilestoneFilterDTO milestoneFilterDTO) {
         Page<MilestoneVO> data = milestoneService.getMilestoneList(milestoneFilterDTO);
         Map<String, Object> result = Paging.filter(data);
@@ -79,7 +79,7 @@ public class MilestoneController {
     @RateLimit
     @GetMapping("/{id}")
     @ApiOperation("获取里程碑详情")
-    @ApiOperationSupport(author = "刘宇阳 | liuyuyang1024@yeah.net", order = 6)
+    @ApiOperationSupport(author = "蒋庆 | 2455452294@qq.com", order = 6)
     public Result<MilestoneVO> getMilestoneData(@PathVariable Integer id) {
         MilestoneVO data = milestoneService.getMilestoneData(id);
         return Result.success(data);

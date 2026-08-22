@@ -36,7 +36,7 @@ public class RecordController {
 
     @PostMapping
     @ApiOperation("新增说说")
-    @ApiOperationSupport(author = "刘宇阳 | liuyuyang1024@yeah.net", order = 1)
+    @ApiOperationSupport(author = "蒋庆 | 2455452294@qq.com", order = 1)
     public Result<String> addRecordData(@RequestBody @Validated(ValidationGroups.Create.class) RecordFormDTO recordFormDTO) {
         recordFormDTO.setId(null);
         recordService.addRecordData(recordFormDTO);
@@ -45,7 +45,7 @@ public class RecordController {
 
     @DeleteMapping("/{id}")
     @ApiOperation("删除说说")
-    @ApiOperationSupport(author = "刘宇阳 | liuyuyang1024@yeah.net", order = 2)
+    @ApiOperationSupport(author = "蒋庆 | 2455452294@qq.com", order = 2)
     public Result<String> delRecordData(@PathVariable Integer id) {
         recordService.delRecordData(id);
         return Result.success();
@@ -53,7 +53,7 @@ public class RecordController {
 
     @PatchMapping
     @ApiOperation("编辑说说")
-    @ApiOperationSupport(author = "刘宇阳 | liuyuyang1024@yeah.net", order = 4)
+    @ApiOperationSupport(author = "蒋庆 | 2455452294@qq.com", order = 4)
     public Result<String> editRecordData(@RequestBody @Validated(ValidationGroups.Update.class) RecordFormDTO recordFormDTO) {
         recordService.editRecordData(recordFormDTO);
         return Result.success();
@@ -63,7 +63,7 @@ public class RecordController {
     @RateLimit
     @GetMapping("/{id}")
     @ApiOperation("获取说说")
-    @ApiOperationSupport(author = "刘宇阳 | liuyuyang1024@yeah.net", order = 5)
+    @ApiOperationSupport(author = "蒋庆 | 2455452294@qq.com", order = 5)
     public Result<RecordVO> getRecordData(@PathVariable Integer id) {
         RecordVO data = recordService.getRecordData(id);
         return Result.success(data);
@@ -73,7 +73,7 @@ public class RecordController {
     @RateLimit
     @GetMapping
     @ApiOperation(value = "获取说说列表")
-    @ApiOperationSupport(author = "刘宇阳 | liuyuyang1024@yeah.net", order = 6)
+    @ApiOperationSupport(author = "蒋庆 | 2455452294@qq.com", order = 6)
     public Result<Map<String, Object>> getRecordList(RecordFilterDTO recordFilterDTO) {
         Page<RecordVO> list = recordService.getRecordList(recordFilterDTO);
         Map<String, Object> result = Paging.filter(list);
@@ -84,7 +84,7 @@ public class RecordController {
     @RateLimit
     @GetMapping("/{id}/comment")
     @ApiOperation("获取指定说说下的评论")
-    @ApiOperationSupport(author = "刘宇阳 | liuyuyang1024@yeah.net", order = 7)
+    @ApiOperationSupport(author = "蒋庆 | 2455452294@qq.com", order = 7)
     public Result<Map<String, Object>> getRecordCommentList(@PathVariable Integer id, PageDTO pageDTO) {
         Page<RecordCommentVO> list = recordCommentService.getRecordCommentListByRecordId(id, pageDTO);
         return Result.success(Paging.filter(list));
@@ -94,7 +94,7 @@ public class RecordController {
     @RateLimit
     @PostMapping("/{id}/like")
     @ApiOperation("递增说说点赞数")
-    @ApiOperationSupport(author = "刘宇阳 | liuyuyang1024@yeah.net", order = 8)
+    @ApiOperationSupport(author = "蒋庆 | 2455452294@qq.com", order = 8)
     public Result<Integer> incrementRecordLike(@PathVariable Integer id, @RequestBody @Validated RecordLikeDTO recordLikeDTO) {
         Integer likeCount = recordService.incrementRecordLike(id, recordLikeDTO.getCount());
         return Result.success(likeCount);

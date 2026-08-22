@@ -34,7 +34,7 @@ public class RecordCommentController {
     @RateLimit
     @PostMapping
     @ApiOperation("新增说说评论")
-    @ApiOperationSupport(author = "刘宇阳 | liuyuyang1024@yeah.net", order = 1)
+    @ApiOperationSupport(author = "蒋庆 | 2455452294@qq.com", order = 1)
     public Result<String> addRecordCommentData(@RequestBody @Validated(ValidationGroups.Create.class) RecordCommentFormDTO recordCommentFormDTO) throws Exception {
         recordCommentFormDTO.setId(null);
         recordCommentService.addRecordCommentData(recordCommentFormDTO);
@@ -43,7 +43,7 @@ public class RecordCommentController {
 
     @DeleteMapping("/{id}")
     @ApiOperation("删除说说评论")
-    @ApiOperationSupport(author = "刘宇阳 | liuyuyang1024@yeah.net", order = 2)
+    @ApiOperationSupport(author = "蒋庆 | 2455452294@qq.com", order = 2)
     public Result<String> delRecordCommentData(@PathVariable Integer id) {
         recordCommentService.delRecordCommentData(id);
         return Result.success();
@@ -51,7 +51,7 @@ public class RecordCommentController {
 
     @DeleteMapping("/batch")
     @ApiOperation("批量删除说说评论")
-    @ApiOperationSupport(author = "刘宇阳 | liuyuyang1024@yeah.net", order = 3)
+    @ApiOperationSupport(author = "蒋庆 | 2455452294@qq.com", order = 3)
     public Result<String> batchDelRecordCommentData(@RequestBody @NotEmpty(message = "ID列表不能为空") List<Integer> ids) {
         recordCommentService.batchDelRecordCommentData(ids);
         return Result.success();
@@ -59,7 +59,7 @@ public class RecordCommentController {
 
     @PatchMapping
     @ApiOperation("编辑说说评论")
-    @ApiOperationSupport(author = "刘宇阳 | liuyuyang1024@yeah.net", order = 4)
+    @ApiOperationSupport(author = "蒋庆 | 2455452294@qq.com", order = 4)
     public Result<String> editRecordCommentData(@RequestBody @Validated(ValidationGroups.Update.class) RecordCommentFormDTO recordCommentFormDTO) {
         recordCommentService.editRecordCommentData(recordCommentFormDTO);
         return Result.success();
@@ -69,7 +69,7 @@ public class RecordCommentController {
     @RateLimit
     @GetMapping("/{id}")
     @ApiOperation("获取说说评论")
-    @ApiOperationSupport(author = "刘宇阳 | liuyuyang1024@yeah.net", order = 5)
+    @ApiOperationSupport(author = "蒋庆 | 2455452294@qq.com", order = 5)
     public Result<RecordCommentVO> getRecordCommentData(@PathVariable Integer id) {
         RecordCommentVO data = recordCommentService.getRecordCommentData(id);
         return Result.success(data);
@@ -77,14 +77,14 @@ public class RecordCommentController {
 
     @GetMapping
     @ApiOperation("获取说说评论列表")
-    @ApiOperationSupport(author = "刘宇阳 | liuyuyang1024@yeah.net", order = 6)
+    @ApiOperationSupport(author = "蒋庆 | 2455452294@qq.com", order = 6)
     public Result<Map<String, Object>> getRecordCommentList(RecordCommentFilterDTO recordCommentFilterDTO) {
         return Result.success(Paging.filter(recordCommentService.getRecordCommentList(recordCommentFilterDTO)));
     }
 
     @PatchMapping("/audit/{id}")
     @ApiOperation("审核说说评论")
-    @ApiOperationSupport(author = "刘宇阳 | liuyuyang1024@yeah.net", order = 7)
+    @ApiOperationSupport(author = "蒋庆 | 2455452294@qq.com", order = 7)
     public Result<String> auditRecordCommentData(@PathVariable Integer id) {
         recordCommentService.auditRecordCommentData(id);
         return Result.success();

@@ -31,7 +31,7 @@ public class AssistantController {
 
     @PostMapping
     @ApiOperation("新增助手")
-    @ApiOperationSupport(author = "刘宇阳 | liuyuyang1024@yeah.net", order = 1)
+    @ApiOperationSupport(author = "蒋庆 | 2455452294@qq.com", order = 1)
     public Result<String> addAssistantData(@RequestBody @Validated(ValidationGroups.Create.class) AssistantFormDTO assistantFormDTO) {
         assistantFormDTO.setId(null);
         assistantService.addAssistantData(assistantFormDTO);
@@ -40,7 +40,7 @@ public class AssistantController {
 
     @DeleteMapping("/{id}")
     @ApiOperation("删除助手")
-    @ApiOperationSupport(author = "刘宇阳 | liuyuyang1024@yeah.net", order = 2)
+    @ApiOperationSupport(author = "蒋庆 | 2455452294@qq.com", order = 2)
     public Result<String> delAssistantData(@PathVariable Integer id) {
         assistantService.delAssistantData(id);
         return Result.success();
@@ -48,7 +48,7 @@ public class AssistantController {
 
     @DeleteMapping("/batch")
     @ApiOperation("批量删除助手")
-    @ApiOperationSupport(author = "刘宇阳 | liuyuyang1024@yeah.net", order = 3)
+    @ApiOperationSupport(author = "蒋庆 | 2455452294@qq.com", order = 3)
     public Result<String> batchDelAssistantData(@RequestBody @NotEmpty(message = "ID列表不能为空") List<Integer> ids) {
         assistantService.batchDelAssistantData(ids);
         return Result.success();
@@ -56,7 +56,7 @@ public class AssistantController {
 
     @PatchMapping
     @ApiOperation("编辑助手")
-    @ApiOperationSupport(author = "刘宇阳 | liuyuyang1024@yeah.net", order = 4)
+    @ApiOperationSupport(author = "蒋庆 | 2455452294@qq.com", order = 4)
     public Result<String> editAssistantData(@RequestBody @Validated(ValidationGroups.Update.class) AssistantFormDTO assistantFormDTO) {
         assistantService.editAssistantData(assistantFormDTO);
         return Result.success();
@@ -64,7 +64,7 @@ public class AssistantController {
 
     @GetMapping("/{id}")
     @ApiOperation("获取助手")
-    @ApiOperationSupport(author = "刘宇阳 | liuyuyang1024@yeah.net", order = 5)
+    @ApiOperationSupport(author = "蒋庆 | 2455452294@qq.com", order = 5)
     public Result<AssistantVO> getAssistantData(@PathVariable Integer id) {
         AssistantVO data = assistantService.getAssistantData(id);
         return Result.success(data);
@@ -72,7 +72,7 @@ public class AssistantController {
 
     @GetMapping
     @ApiOperation("获取助手列表")
-    @ApiOperationSupport(author = "刘宇阳 | liuyuyang1024@yeah.net", order = 6)
+    @ApiOperationSupport(author = "蒋庆 | 2455452294@qq.com", order = 6)
     public Result<Map<String, Object>> getAssistantList(AssistantFilterDTO assistantFilterDTO) {
         Page<AssistantVO> list = assistantService.getAssistantList(assistantFilterDTO);
         Map<String, Object> result = Paging.filter(list);
@@ -81,7 +81,7 @@ public class AssistantController {
 
     @PatchMapping("/default/{id}")
     @ApiOperation("设置默认助手")
-    @ApiOperationSupport(author = "刘宇阳 | liuyuyang1024@yeah.net", order = 7)
+    @ApiOperationSupport(author = "蒋庆 | 2455452294@qq.com", order = 7)
     public Result<String> selectDefaultAssistant(@PathVariable Integer id) {
         // 将之前的都设置为 0 表示未选中
         assistantService.selectDefaultAssistant(id);

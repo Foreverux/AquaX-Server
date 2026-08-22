@@ -40,7 +40,7 @@ public class ArticleController {
 
     @PostMapping
     @ApiOperation("新增文章")
-    @ApiOperationSupport(author = "刘宇阳 | liuyuyang1024@yeah.net", order = 1)
+    @ApiOperationSupport(author = "蒋庆 | 2455452294@qq.com", order = 1)
     public Result<String> addArticleData(@RequestBody @Validated(ValidationGroups.Create.class) ArticleFormDTO articledFormDTO) {
         articledFormDTO.setId(null);
         articleService.addArticleData(articledFormDTO);
@@ -49,7 +49,7 @@ public class ArticleController {
 
     @DeleteMapping("/{id}/{is_del}")
     @ApiOperation("删除文章")
-    @ApiOperationSupport(author = "刘宇阳 | liuyuyang1024@yeah.net", order = 2)
+    @ApiOperationSupport(author = "蒋庆 | 2455452294@qq.com", order = 2)
     public Result<String> delArticleData(@PathVariable Integer id, @PathVariable Integer is_del) {
         articleService.delArticleData(id, is_del);
         return Result.success();
@@ -57,7 +57,7 @@ public class ArticleController {
 
     @PatchMapping("/reduction/{id}")
     @ApiOperation("还原被删除的文章")
-    @ApiOperationSupport(author = "刘宇阳 | liuyuyang1024@yeah.net", order = 3)
+    @ApiOperationSupport(author = "蒋庆 | 2455452294@qq.com", order = 3)
     public Result<String> recoveryArticleData(@PathVariable Integer id) {
         articleService.recoveryArticleData(id);
         return Result.success();
@@ -65,7 +65,7 @@ public class ArticleController {
 
     @DeleteMapping("/batch")
     @ApiOperation("批量删除文章")
-    @ApiOperationSupport(author = "刘宇阳 | liuyuyang1024@yeah.net", order = 4)
+    @ApiOperationSupport(author = "蒋庆 | 2455452294@qq.com", order = 4)
     public Result<String> batchDelArticleData(@RequestBody @NotEmpty(message = "ID列表不能为空") List<Integer> ids) {
         articleService.delBatchArticleData(ids);
         return Result.success();
@@ -73,7 +73,7 @@ public class ArticleController {
 
     @PatchMapping
     @ApiOperation("编辑文章")
-    @ApiOperationSupport(author = "刘宇阳 | liuyuyang1024@yeah.net", order = 5)
+    @ApiOperationSupport(author = "蒋庆 | 2455452294@qq.com", order = 5)
     public Result<String> editArticleData(@RequestBody @Validated(ValidationGroups.Update.class) ArticleFormDTO articleFormDTO) {
         articleService.editArticleData(articleFormDTO);
         return Result.success();
@@ -83,7 +83,7 @@ public class ArticleController {
     @RateLimit
     @GetMapping("/{id}")
     @ApiOperation("获取文章")
-    @ApiOperationSupport(author = "刘宇阳 | liuyuyang1024@yeah.net", order = 6)
+    @ApiOperationSupport(author = "蒋庆 | 2455452294@qq.com", order = 6)
     public Result<ArticleVO> getArticleData(@PathVariable Integer id, @RequestParam(defaultValue = "") String password) {
         password = !password.isEmpty() ? password : "";
         ArticleVO data = articleService.getArticleData(id, password);
@@ -94,7 +94,7 @@ public class ArticleController {
     @RateLimit
     @GetMapping
     @ApiOperation(value = "获取文章列表")
-    @ApiOperationSupport(author = "刘宇阳 | liuyuyang1024@yeah.net", order = 8)
+    @ApiOperationSupport(author = "蒋庆 | 2455452294@qq.com", order = 8)
     public Result<Map<String, Object>> getArticleList(ArticleFilterDTO articleFilterDTO) {
         Page<ArticleVO> list = articleService.getArticleList(articleFilterDTO);
         Map<String, Object> result = Paging.filter(list);
@@ -105,7 +105,7 @@ public class ArticleController {
     @RateLimit
     @GetMapping("/cate/{cate_id}")
     @ApiOperation("获取指定分类的文章")
-    @ApiOperationSupport(author = "刘宇阳 | liuyuyang1024@yeah.net", order = 9)
+    @ApiOperationSupport(author = "蒋庆 | 2455452294@qq.com", order = 9)
     public Result<Map<String, Object>> getCateArticleList(@PathVariable Integer cate_id, PageDTO pageDTO) {
         Page<ArticleVO> list = articleService.getCateArticleList(cate_id, pageDTO);
         Map<String, Object> result = Paging.filter(list);
@@ -116,7 +116,7 @@ public class ArticleController {
     @RateLimit
     @GetMapping("/tag/{tag_id}")
     @ApiOperation("获取指定标签的文章")
-    @ApiOperationSupport(author = "刘宇阳 | liuyuyang1024@yeah.net", order = 10)
+    @ApiOperationSupport(author = "蒋庆 | 2455452294@qq.com", order = 10)
     public Result<Map<String, Object>> getTagArticleList(@PathVariable Integer tag_id, PageDTO pageDTO) {
         Page<ArticleVO> list = articleService.getTagArticleList(tag_id, pageDTO);
         Map<String, Object> result = Paging.filter(list);
@@ -127,7 +127,7 @@ public class ArticleController {
     @RateLimit
     @GetMapping("/hot")
     @ApiOperation("获取热门文章数据")
-    @ApiOperationSupport(author = "刘宇阳 | liuyuyang1024@yeah.net", order = 12)
+    @ApiOperationSupport(author = "蒋庆 | 2455452294@qq.com", order = 12)
     public Result<List<ArticleVO>> getHotArticleList(@ApiParam(value = "默认浏览量最高的5篇文章，可以通过count指定数量") @RequestParam(defaultValue = "5") Integer count) {
         List<ArticleVO> data = articleService.getHotArticleList(count);
         return Result.success(data);
@@ -137,7 +137,7 @@ public class ArticleController {
     @RateLimit
     @GetMapping("/random")
     @ApiOperation("随机获取文章数据")
-    @ApiOperationSupport(author = "刘宇阳 | liuyuyang1024@yeah.net", order = 11)
+    @ApiOperationSupport(author = "蒋庆 | 2455452294@qq.com", order = 11)
     public Result<List<ArticleVO>> getRandomArticlesList(@ApiParam(value = "默认随机获取5篇文章，可以通过count指定数量") @RequestParam(defaultValue = "5") Integer count) {
         List<ArticleVO> data = articleService.getRandomArticleList(count);
         return Result.success(data);
@@ -147,7 +147,7 @@ public class ArticleController {
     @RateLimit
     @GetMapping("/view/{article_id}")
     @ApiOperation("递增文章浏览量")
-    @ApiOperationSupport(author = "刘宇阳 | liuyuyang1024@yeah.net", order = 13)
+    @ApiOperationSupport(author = "蒋庆 | 2455452294@qq.com", order = 13)
     public Result<String> recordViewArticleData(@PathVariable Integer article_id) {
         articleService.recordViewArticleData(article_id);
         return Result.success();
@@ -157,7 +157,7 @@ public class ArticleController {
     @RateLimit
     @PostMapping("/{id}/like")
     @ApiOperation("递增文章点赞数")
-    @ApiOperationSupport(author = "刘宇阳 | liuyuyang1024@yeah.net", order = 14)
+    @ApiOperationSupport(author = "蒋庆 | 2455452294@qq.com", order = 14)
     public Result<Integer> incrementArticleLike(@PathVariable Integer id, @RequestBody @Validated ArticleLikeDTO articleLikeDTO) {
         Integer likeCount = articleService.incrementArticleLike(id, articleLikeDTO.getCount());
         return Result.success(likeCount);
@@ -167,7 +167,7 @@ public class ArticleController {
     @RateLimit
     @PostMapping("/{id}/share")
     @ApiOperation("递增文章分享数")
-    @ApiOperationSupport(author = "刘宇阳 | liuyuyang1024@yeah.net", order = 15)
+    @ApiOperationSupport(author = "蒋庆 | 2455452294@qq.com", order = 15)
     public Result<Integer> incrementArticleShare(@PathVariable Integer id, @RequestBody @Validated ArticleShareDTO articleShareDTO) {
         Integer shareCount = articleService.incrementArticleShare(id, articleShareDTO.getCount());
         return Result.success(shareCount);
@@ -175,7 +175,7 @@ public class ArticleController {
 
     @PostMapping("/import")
     @ApiOperation("批量导入文章")
-    @ApiOperationSupport(author = "刘宇阳 | liuyuyang1024@yeah.net", order = 14)
+    @ApiOperationSupport(author = "蒋庆 | 2455452294@qq.com", order = 14)
     public Result<String> importArticleList(@RequestParam MultipartFile[] list) throws IOException {
         articleService.importArticleList(list);
         return Result.success();
@@ -183,7 +183,7 @@ public class ArticleController {
 
     @PostMapping("/export")
     @ApiOperation("批量导出文章")
-    @ApiOperationSupport(author = "刘宇阳 | liuyuyang1024@yeah.net", order = 15)
+    @ApiOperationSupport(author = "蒋庆 | 2455452294@qq.com", order = 15)
     public ResponseEntity<byte[]> exportArticleList(@RequestBody @NotEmpty(message = "ID列表不能为空") List<Integer> ids) {
         return articleService.exportArticleList(ids);
     }

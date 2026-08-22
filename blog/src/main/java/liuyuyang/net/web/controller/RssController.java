@@ -27,7 +27,7 @@ public class RssController {
     @NoTokenRequired
     @GetMapping()
     @ApiOperation("获取订阅的网站内容")
-    @ApiOperationSupport(author = "刘宇阳 | liuyuyang1024@yeah.net", order = 2)
+    @ApiOperationSupport(author = "蒋庆 | 2455452294@qq.com", order = 2)
     public Result<Map<String, Object>> getRssList(PageDTO pageDTO) {
         Page<Rss> data = rssService.getRssList(pageDTO);
         Map<String, Object> result = Paging.filter(data);

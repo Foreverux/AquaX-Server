@@ -22,7 +22,7 @@ public class EmailController {
 
     @PostMapping("/dismiss")
     @ApiOperation("驳回通知邮件")
-    @ApiOperationSupport(author = "刘宇阳 | liuyuyang1024@yeah.net", order = 1)
+    @ApiOperationSupport(author = "蒋庆 | 2455452294@qq.com", order = 1)
     public Result<String> sendDismissEmailData(@RequestBody DismissEmailDTO dismissEmailDTO) {
         emailService.sendDismissEmailData(dismissEmailDTO);
         return Result.success();
@@ -30,7 +30,7 @@ public class EmailController {
 
     @PostMapping("/reply_wall")
     @ApiOperation("回复留言")
-    @ApiOperationSupport(author = "刘宇阳 | liuyuyang1024@yeah.net", order = 2)
+    @ApiOperationSupport(author = "蒋庆 | 2455452294@qq.com", order = 2)
     public Result<String> sendWallReplyEmailData(@RequestBody WallEmailDTO wallEmailDTO) {
         emailService.sendWallReplyEmailData(wallEmailDTO);
         return Result.success();
