@@ -12,7 +12,7 @@ public class EditUserPassDTO {
     @NotBlank(message = "旧账号不能为空")
     @Size(max = 50, message = "旧账号不能超过50个字符")
     private String oldUsername;
-    @ApiModelProperty(value = "新账号", example = "thrivex666", required = true)
+    @ApiModelProperty(value = "新账号", example = "aquax666", required = true)
     @NotBlank(message = "新账号不能为空")
     @Size(max = 50, message = "新账号不能超过50个字符")
     private String newUsername;

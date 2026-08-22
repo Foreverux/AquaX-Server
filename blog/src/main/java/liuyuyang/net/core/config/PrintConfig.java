@@ -18,11 +18,11 @@ public class PrintConfig {
     @EventListener
     public void printConfigurations(ApplicationStartedEvent event) {
          log.info("\n----------------------------------------------------------\n\t\t" +
-                        "服务已启动: 欢迎使用 ThriveX 博客管理系统 \n\t\t" +
+                        "服务已启动: 欢迎使用 AquaX 博客管理系统 \n\t\t" +
                         "接口地址: \thttp://localhost:{}/api\n\t\t" +
                         "API文档: \thttp://localhost:{}/doc.html\n\t\t" +
-                        "加入项目交流群: liuyuyang2023\n" +
+                        "联系作者: 2455452294\n" +
                         "----------------------------------------------------------",
                 environment.getProperty("server.port"), environment.getProperty("server.port"));
     }
-} 
+}
