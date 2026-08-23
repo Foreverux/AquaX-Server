@@ -14,7 +14,7 @@ import java.util.List;
 
 @Data
 @EqualsAndHashCode(callSuper = true)
-@TableName(value = "footprint")
+@TableName(value = "footprint", autoResultMap = true)
 public class Footprint extends BaseModel {
     @ApiModelProperty(value = "标题", example = "这是一个标题", required = true)
     @NotBlank(message = "标题不能为空", groups = {ValidationGroups.Create.class, ValidationGroups.Update.class})
