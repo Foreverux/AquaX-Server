@@ -2,6 +2,7 @@ package liuyuyang.net.web.service.impl;
 
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
+import com.github.xiaoymin.knife4j.core.util.StrUtil;
 import liuyuyang.net.core.execption.CustomException;
 import liuyuyang.net.model.EnvConfig;
 import liuyuyang.net.web.mapper.EnvConfigMapper;
@@ -73,14 +74,19 @@ public class EnvConfigServiceImpl extends ServiceImpl<EnvConfigMapper, EnvConfig
     }
 
     @Override
-    public Map<String, Object> getPublicConfig() {
-        Map<String, Object> data = new HashMap<>(3);
+    public Map<String, Object> getPublicConfig(String configName) {
+        Map<String, Object> data = new HashMap<>();
+        if (StrUtil.isNotBlank(configName)) {
+            EnvConfig envConfig = this.getByName(configName);
+            data.put(configName, envConfig);
+            return data;
+        }
         EnvConfig baidu = this.getByName("baidu_statis_key");
         EnvConfig hcaptcha = this.getByName("hcaptcha_key");
-        EnvConfig gaodeMap = this.getByName("gaode_map_kay");
+        EnvConfig gaodeMap = this.getByName("gaode_map_key");
         data.put("baidu_statis_key", baidu != null ? baidu.getValue() : null);
         data.put("hcaptcha_key", hcaptcha != null ? hcaptcha.getValue() : null);
-        data.put("gaode_map_kay", gaodeMap != null ? gaodeMap.getValue() : null);
+        data.put("gaode_map_key", gaodeMap != null ? gaodeMap.getValue() : null);
         return data;
     }
-} 
+}

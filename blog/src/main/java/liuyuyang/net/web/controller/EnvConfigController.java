@@ -77,8 +77,8 @@ public class EnvConfigController {
     @ApiOperation("获取公开的配置")
     @ApiOperationSupport(author = "蒋庆 | 2455452294@qq.com", order = 8)
     @GetMapping("/public_config")
-    public Result<Map<String, Object>> getPublicConfig() {
-        return Result.success(envConfigService.getPublicConfig());
+    public Result<Map<String, Object>> getPublicConfig(@RequestParam(name = "configName", required = false) String configName) {
+        return Result.success(envConfigService.getPublicConfig(configName));
     }
 
     @NoTokenRequired
