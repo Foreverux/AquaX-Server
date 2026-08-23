@@ -85,7 +85,7 @@ public class FileServiceImpl implements FileService {
         }
 
         if (!allowedExt.contains(ext)) {
-            throw new CustomException("仅支持上传图片类型文件（jpg、jpeg、png、webp）");
+            throw new CustomException("仅支持上传图片类型文件（jpg、jpeg、png、ico、webp）");
         }
 
         Set<String> allowedContentTypes = FileImageExtensionEnum.allowedMimeTypes();

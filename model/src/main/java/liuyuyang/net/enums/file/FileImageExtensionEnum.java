@@ -15,6 +15,7 @@ public enum FileImageExtensionEnum {
     JPG("jpg", "image/jpeg"),
     JPEG("jpeg", "image/jpeg"),
     PNG("png", "image/png"),
+    ICO("ico", "image/x-icon"),
     WEBP("webp", "image/webp");
 
     private final String extension;
