@@ -20,25 +20,20 @@
     <parent>
         <groupId>org.springframework.boot</groupId>
         <artifactId>spring-boot-starter-parent</artifactId>
-        <version>2.7.12</version>
+        <version>4.1.1</version>
+        <relativePath/>
     </parent>
 
     <properties>
-        <java.version>1.8</java.version>
-        <spring-boot.version>2.7.12</spring-boot.version>
-        <mybatis-plus.version>3.4.1</mybatis-plus.version>
-        <mysql.version>8.0.23</mysql.version>
-        <knife4j.version>4.4.0</knife4j.version>
+        <java.version>21</java.version>
+        <spring-boot.version>4.1.1</spring-boot.version>
+        <mybatis-plus.version>3.5.17</mybatis-plus.version>
         <jwt.version>0.7.0</jwt.version>
-        <fastjson.version>1.2.29</fastjson.version>
-        <jackson.version>2.13.3</jackson.version>
-        <spring-beans.version>5.3.21</spring-beans.version>
         <rome.version>1.18.0</rome.version>
         <oshi.version>6.2.2</oshi.version>
         <qiniu.version>7.13.0</qiniu.version>
-        <email.version>2.7.12</email.version>
-        <bucket4j.version>0.8.1</bucket4j.version>
-        <caffeine.version>2.9.3</caffeine.version>
+        <bucket4j.version>8.10.1</bucket4j.version>
+        <springdoc.version>3.1.0</springdoc.version>
     </properties>
 
     <!--配置dependencyManagement锁定依赖的版本-->
@@ -52,25 +47,46 @@
                 <scope>runtime</scope>
             </dependency>
 
-            <!-- 引入aop切面支持 -->
+            <!-- 引入aop切面支持（Boot 4 更名为 aspectj） -->
             <dependency>
                 <groupId>org.springframework.boot</groupId>
-                <artifactId>spring-boot-starter-aop</artifactId>
+                <artifactId>spring-boot-starter-aspectj</artifactId>
                 <version>${spring-boot.version}</version>
             </dependency>
 
-            <!-- mybatis-plus 持久层 -->
+            <!-- mybatis-plus 持久层（Spring Boot 4 专用 starter） -->
             <dependency>
                 <groupId>com.baomidou</groupId>
-                <artifactId>mybatis-plus-boot-starter</artifactId>
+                <artifactId>mybatis-plus-spring-boot4-starter</artifactId>
+                <version>${mybatis-plus.version}</version>
+            </dependency>
+
+            <!-- mybatis-plus 扩展（IService/ServiceImpl，3.5.9+ 拆分为独立构件） -->
+            <dependency>
+                <groupId>com.baomidou</groupId>
+                <artifactId>mybatis-plus-extension</artifactId>
+                <version>${mybatis-plus.version}</version>
+            </dependency>
+
+            <!-- mybatis-plus 分页插件（3.5.9+ 拆分为独立构件） -->
+            <dependency>
+                <groupId>com.baomidou</groupId>
+                <artifactId>mybatis-plus-jsqlparser</artifactId>
                 <version>${mybatis-plus.version}</version>
             </dependency>
 
             <!-- mysql -->
             <dependency>
-                <groupId>mysql</groupId>
-                <artifactId>mysql-connector-java</artifactId>
-                <version>${mysql.version}</version>
+                <groupId>com.mysql</groupId>
+                <artifactId>mysql-connector-j</artifactId>
+                <version>9.4.0</version>
+            </dependency>
+
+            <!-- 发送邮件实现（Boot 4 BOM 未托管） -->
+            <dependency>
+                <groupId>com.sun.mail</groupId>
+                <artifactId>jakarta.mail</artifactId>
+                <version>2.0.2</version>
             </dependency>
 
             <!-- redis -->
@@ -79,11 +95,18 @@
                 <artifactId>spring-boot-starter-data-redis</artifactId>
             </dependency>
 
-            <!-- 提供API文档生成和调试功能 -->
+            <!-- 提供API文档生成和调试功能（springdoc OpenAPI3） -->
             <dependency>
-                <groupId>com.github.xiaoymin</groupId>
-                <artifactId>knife4j-openapi2-spring-boot-starter</artifactId>
-                <version>${knife4j.version}</version>
+                <groupId>org.springdoc</groupId>
+                <artifactId>springdoc-openapi-starter-webmvc-ui</artifactId>
+                <version>${springdoc.version}</version>
+            </dependency>
+
+            <!-- OpenAPI3 注解（model 模块独立使用） -->
+            <dependency>
+                <groupId>io.swagger.core.v3</groupId>
+                <artifactId>swagger-annotations-jakarta</artifactId>
+                <version>2.2.54</version>
             </dependency>
 
             <!-- jwt -->
@@ -91,18 +114,6 @@
                 <groupId>io.jsonwebtoken</groupId>
                 <artifactId>jjwt</artifactId>
                 <version>${jwt.version}</version>
-            </dependency>
-
-            <dependency>
-                <groupId>com.fasterxml.jackson.core</groupId>
-                <artifactId>jackson-databind</artifactId>
-                <version>${jackson.version}</version>
-            </dependency>
-
-            <dependency>
-                <groupId>org.springframework</groupId>
-                <artifactId>spring-beans</artifactId>
-                <version>${spring-beans.version}</version>
             </dependency>
 
             <dependency>
@@ -128,20 +139,20 @@
             <dependency>
                 <groupId>org.springframework.boot</groupId>
                 <artifactId>spring-boot-starter-mail</artifactId>
-                <version>${email.version}</version>
+                <version>${spring-boot.version}</version>
             </dependency>
             <!-- 自定义模板 -->
             <dependency>
                 <groupId>org.springframework.boot</groupId>
                 <artifactId>spring-boot-starter-thymeleaf</artifactId>
-                <version>${email.version}</version>
+                <version>${spring-boot.version}</version>
             </dependency>
 
             <!-- WebClient -->
             <dependency>
                 <groupId>org.springframework.boot</groupId>
                 <artifactId>spring-boot-starter-webflux</artifactId>
-                <version>3.1.2</version>
+                <version>${spring-boot.version}</version>
             </dependency>
 
             <!-- 自定义模块 -->
@@ -155,33 +166,12 @@
                 <artifactId>model</artifactId>
                 <version>4.0</version>
             </dependency>
-            <!--   基于令牌桶算法的Java限流库         -->
+            <!--   基于令牌桶算法的Java限流核心库（@RateLimit 切面直接使用）         -->
             <dependency>
-                <groupId>com.giffing.bucket4j.spring.boot.starter</groupId>
-                <artifactId>bucket4j-spring-boot-starter</artifactId>
+                <groupId>com.bucket4j</groupId>
+                <artifactId>bucket4j-core</artifactId>
                 <version>${bucket4j.version}</version>
-            </dependency>
-            <!--    单机缓存库        -->
-            <dependency>
-                <groupId>com.github.ben-manes.caffeine</groupId>
-                <artifactId>caffeine</artifactId>
-                <version>${caffeine.version}</version>
             </dependency>
         </dependencies>
     </dependencyManagement>
-
-    <build>
-        <plugins>
-            <plugin>
-                <groupId>org.apache.maven.plugins</groupId>
-                <artifactId>maven-compiler-plugin</artifactId>
-                <version>3.1</version>
-
-                <configuration>
-                    <source>${java.version}</source>
-                    <target>${java.version}</target>
-                </configuration>
-            </plugin>
-        </plugins>
-    </build>
 </project>

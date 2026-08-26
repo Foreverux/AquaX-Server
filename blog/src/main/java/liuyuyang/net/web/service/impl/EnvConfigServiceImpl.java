@@ -1,8 +1,8 @@
 package liuyuyang.net.web.service.impl;
 
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
-import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
-import com.github.xiaoymin.knife4j.core.util.StrUtil;
+import com.baomidou.mybatisplus.spring.service.impl.ServiceImpl;
+import org.springframework.util.StringUtils;
 import liuyuyang.net.core.execption.CustomException;
 import liuyuyang.net.model.EnvConfig;
 import liuyuyang.net.web.mapper.EnvConfigMapper;
@@ -76,7 +76,7 @@ public class EnvConfigServiceImpl extends ServiceImpl<EnvConfigMapper, EnvConfig
     @Override
     public Map<String, Object> getPublicConfig(String configName) {
         Map<String, Object> data = new HashMap<>();
-        if (StrUtil.isNotBlank(configName)) {
+        if (StringUtils.hasText(configName)) {
             EnvConfig envConfig = this.getByName(configName);
             data.put(configName, envConfig);
             return data;

@@ -1,6 +1,6 @@
 package liuyuyang.net.web.service;
 
-import com.fasterxml.jackson.databind.JsonNode;
+import tools.jackson.databind.JsonNode;
 
 public interface StatisService {
     /**
