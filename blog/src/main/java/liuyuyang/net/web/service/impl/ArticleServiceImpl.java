@@ -1,6 +1,7 @@
 package liuyuyang.net.web.service.impl;
 
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
+import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.baomidou.mybatisplus.core.conditions.update.UpdateWrapper;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.spring.service.impl.ServiceImpl;
@@ -313,10 +314,8 @@ public class ArticleServiceImpl extends ServiceImpl<ArticleMapper, Article> impl
         return data;
     }
 
-    // 处理文章数据
-    @Override
-    public List<ArticleVO> processArticleData(ArticleFilterDTO articleFilterDTO) {
-        // 首先根据文章配置表的条件筛选出符合条件的文章ID
+    // 根据文章配置表筛选出符合条件的文章ID
+    private List<Integer> queryArticleIds(ArticleFilterDTO articleFilterDTO) {
         LambdaQueryWrapper<ArticleConfig> configQueryWrapper = new LambdaQueryWrapper<>();
 
         // 根据草稿状态筛选
@@ -329,11 +328,17 @@ public class ArticleServiceImpl extends ServiceImpl<ArticleMapper, Article> impl
             configQueryWrapper.eq(ArticleConfig::getIsDel, articleFilterDTO.getIsDel());
         }
 
-        // 获取符合条件的文章ID列表
-        List<Integer> articleIds = articleConfigMapper.selectList(configQueryWrapper)
+        return articleConfigMapper.selectList(configQueryWrapper)
                 .stream()
                 .map(ArticleConfig::getArticleId)
                 .collect(Collectors.toList());
+    }
+
+    // 处理文章数据
+    @Override
+    public List<ArticleVO> processArticleData(ArticleFilterDTO articleFilterDTO) {
+        // 获取符合条件的文章ID列表
+        List<Integer> articleIds = queryArticleIds(articleFilterDTO);
 
         // 如果没有找到符合条件的文章ID，直接返回空列表
         if (articleIds.isEmpty()) {
@@ -347,9 +352,8 @@ public class ArticleServiceImpl extends ServiceImpl<ArticleMapper, Article> impl
 
         boolean isAdmin = CommonUtils.isAdmin();
 
-        // 绑定数据 + 统一的展示规则（过滤隐藏文章 + 处理加密文章）
-        return list.stream()
-                .map(article -> bindingArticleData(article.getId()))
+        // 批量绑定数据 + 统一的展示规则（过滤隐藏文章 + 处理加密文章）
+        return bindingArticleDataList(list).stream()
                 .filter(article -> shouldShowInList(article, isAdmin))
                 .map(this::maskIfEncrypted)
                 .collect(Collectors.toList());
@@ -357,6 +361,26 @@ public class ArticleServiceImpl extends ServiceImpl<ArticleMapper, Article> impl
 
     @Override
     public Page<ArticleVO> getArticleList(ArticleFilterDTO articleFilterDTO) {
+        // 管理员列表：分页下沉到 SQL，只查询当前页并批量绑定
+        if (CommonUtils.isAdmin() && articleFilterDTO.getPageNum() != null && articleFilterDTO.getPageSize() != null) {
+            List<Integer> articleIds = queryArticleIds(articleFilterDTO);
+            Page<ArticleVO> emptyPage = new Page<>(articleFilterDTO.getPageNum(), articleFilterDTO.getPageSize());
+            if (articleIds.isEmpty()) {
+                emptyPage.setTotal(0);
+                return emptyPage;
+            }
+
+            Page<Article> articlePage = articleMapper.selectPage(
+                    new Page<>(articleFilterDTO.getPageNum(), articleFilterDTO.getPageSize()),
+                    queryWrapperArticle(articleFilterDTO).in(Article::getId, articleIds));
+
+            Page<ArticleVO> voPage = new Page<>(articlePage.getCurrent(), articlePage.getSize(), articlePage.getTotal());
+            voPage.setRecords(bindingArticleDataList(articlePage.getRecords()).stream()
+                    .map(this::maskIfEncrypted)
+                    .collect(Collectors.toList()));
+            return voPage;
+        }
+
         List<ArticleVO> list = processArticleData(articleFilterDTO);
 
         boolean isAdmin = CommonUtils.isAdmin();
@@ -454,15 +478,9 @@ public class ArticleServiceImpl extends ServiceImpl<ArticleMapper, Article> impl
      * 绑定数据、处理加密文章、过滤隐藏文章
      */
     private List<ArticleVO> processArticleList(List<Article> articles) {
-        return articles.stream()
-                .map(article -> {
-                    ArticleVO boundArticle = bindingArticleData(article.getId());
-                    // 分类/标签页默认按普通用户规则展示
-                    if (!shouldShowInList(boundArticle, false)) {
-                        return null;
-                    }
-                    return maskIfEncrypted(boundArticle);
-                })
+        return bindingArticleDataList(articles).stream()
+                .filter(article -> shouldShowInList(article, false))
+                .map(this::maskIfEncrypted)
                 .filter(Objects::nonNull)
                 .collect(Collectors.toList());
     }
@@ -586,6 +604,95 @@ public class ArticleServiceImpl extends ServiceImpl<ArticleMapper, Article> impl
 
         Article updated = articleMapper.selectById(id);
         return updated.getShareCount() != null ? updated.getShareCount() : count;
+    }
+
+    /**
+     * 批量绑定文章关联数据（分类/标签/评论数/配置），避免逐篇 N+1 查询
+     */
+    private List<ArticleVO> bindingArticleDataList(List<Article> articles) {
+        if (articles == null || articles.isEmpty()) {
+            return new ArrayList<>();
+        }
+
+        List<Integer> ids = articles.stream()
+                .map(Article::getId)
+                .collect(Collectors.toList());
+
+        // 分类关联：一次性查出当前批次的分类关系与分类信息
+        Map<Integer, List<CateVO>> cateMap = new HashMap<>();
+        List<ArticleCate> cateRelations = articleCateMapper.selectList(
+                new LambdaQueryWrapper<ArticleCate>().in(ArticleCate::getArticleId, ids));
+        if (!cateRelations.isEmpty()) {
+            List<Integer> cateIds = cateRelations.stream()
+                    .map(ArticleCate::getCateId)
+                    .distinct()
+                    .collect(Collectors.toList());
+            Map<Integer, Cate> cateById = cateMapper.selectBatchIds(cateIds).stream()
+                    .collect(Collectors.toMap(Cate::getId, cate -> cate));
+            cateMap.putAll(cateRelations.stream()
+                    .filter(rel -> cateById.containsKey(rel.getCateId()))
+                    .collect(Collectors.groupingBy(ArticleCate::getArticleId,
+                            Collectors.mapping(rel -> {
+                                CateVO cateVO = new CateVO();
+                                BeanUtils.copyProperties(cateById.get(rel.getCateId()), cateVO);
+                                return cateVO;
+                            }, Collectors.toList()))));
+        }
+
+        // 标签关联：一次性查出当前批次的标签关系与标签信息
+        Map<Integer, List<Tag>> tagMap = new HashMap<>();
+        List<ArticleTag> tagRelations = articleTagMapper.selectList(
+                new LambdaQueryWrapper<ArticleTag>().in(ArticleTag::getArticleId, ids));
+        if (!tagRelations.isEmpty()) {
+            List<Integer> tagIds = tagRelations.stream()
+                    .map(ArticleTag::getTagId)
+                    .distinct()
+                    .collect(Collectors.toList());
+            Map<Integer, Tag> tagById = tagMapper.selectBatchIds(tagIds).stream()
+                    .collect(Collectors.toMap(Tag::getId, tag -> tag));
+            tagMap.putAll(tagRelations.stream()
+                    .filter(rel -> tagById.containsKey(rel.getTagId()))
+                    .collect(Collectors.groupingBy(ArticleTag::getArticleId,
+                            Collectors.mapping(rel -> tagById.get(rel.getTagId()), Collectors.toList()))));
+        }
+
+        // 文章配置：一次性查出当前批次的配置
+        Map<Integer, ArticleConfig> configMap = articleConfigMapper.selectList(
+                        new LambdaQueryWrapper<ArticleConfig>().in(ArticleConfig::getArticleId, ids))
+                .stream()
+                .collect(Collectors.toMap(ArticleConfig::getArticleId, config -> config, (a, b) -> a));
+
+        // 评论数：一次聚合统计，不再逐篇全量查评论
+        Map<Integer, Integer> commentCountMap = new HashMap<>();
+        QueryWrapper<Comment> countWrapper = new QueryWrapper<>();
+        countWrapper.select("article_id", "count(*) as cnt")
+                .in("article_id", ids)
+                .groupBy("article_id");
+        commentMapper.selectMaps(countWrapper).forEach(row -> {
+            Object articleId = null;
+            Object cnt = null;
+            for (Map.Entry<String, Object> entry : row.entrySet()) {
+                String key = entry.getKey().toLowerCase();
+                if ("article_id".equals(key)) {
+                    articleId = entry.getValue();
+                } else if ("cnt".equals(key)) {
+                    cnt = entry.getValue();
+                }
+            }
+            if (articleId != null && cnt != null) {
+                commentCountMap.put(((Number) articleId).intValue(), ((Number) cnt).intValue());
+            }
+        });
+
+        return articles.stream().map(article -> {
+            ArticleVO data = new ArticleVO();
+            BeanUtils.copyProperties(article, data);
+            data.setCateList(cateMap.getOrDefault(article.getId(), new ArrayList<>()));
+            data.setTagList(tagMap.getOrDefault(article.getId(), new ArrayList<>()));
+            data.setComment(commentCountMap.getOrDefault(article.getId(), 0));
+            data.setConfig(configMap.get(article.getId()));
+            return data;
+        }).collect(Collectors.toList());
     }
 
     // 关联文章数据
