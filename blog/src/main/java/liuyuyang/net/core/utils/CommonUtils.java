@@ -57,7 +57,9 @@ public class CommonUtils {
         }
 
         try {
-            if (token.startsWith("Bearer ")) token = token.substring(7);
+            if (token.startsWith("Bearer ")) {
+                token = token.substring(7);
+            }
             Claims claims = JwtUtils.parseJWT(token);
             return claims != null;
         } catch (Exception e) {
@@ -118,7 +120,9 @@ public class CommonUtils {
     public boolean checkToken(String token) {
         try {
             if (token != null) {
-                if (token.startsWith("Bearer ")) token = token.substring(7);
+                if (token.startsWith("Bearer ")) {
+                    token = token.substring(7);
+                }
 
                 LambdaQueryWrapper<UserToken> userTokenLambdaQueryWrapper = new LambdaQueryWrapper<>();
                 userTokenLambdaQueryWrapper.eq(UserToken::getToken, token);
