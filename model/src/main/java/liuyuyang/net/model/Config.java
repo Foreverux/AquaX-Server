@@ -19,7 +19,7 @@ public class Config {
     private String name;
 
     @TableField(typeHandler = JacksonTypeHandler.class)
-    @Schema(description = "配置值(JSON格式)", example = "{\"name\":\"宇阳\"}", required = true)
+    @Schema(description = "配置值(JSON格式)", example = "{\"name\":\"宇阳\"}", requiredMode = Schema.RequiredMode.REQUIRED)
     private Map<String, Object> value;
 
     @Schema(description = "配置备注")
