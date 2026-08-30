@@ -1,5 +1,6 @@
 package liuyuyang.net.enums.file;
 
+import lombok.AllArgsConstructor;
 import lombok.Getter;
 
 import java.util.Arrays;
@@ -11,6 +12,7 @@ import java.util.stream.Collectors;
  * 文件管理模块允许上传的图片扩展名及对应 MIME。
  */
 @Getter
+@AllArgsConstructor
 public enum FileImageExtensionEnum {
     JPG("jpg", "image/jpeg"),
     JPEG("jpeg", "image/jpeg"),
@@ -21,18 +23,11 @@ public enum FileImageExtensionEnum {
     private final String extension;
     private final String mimeType;
 
-    FileImageExtensionEnum(String extension, String mimeType) {
-        this.extension = extension;
-        this.mimeType = mimeType;
-    }
-
     public static Set<String> allowedMimeTypes() {
-        return Collections.unmodifiableSet(
-                Arrays.stream(values()).map(FileImageExtensionEnum::getMimeType).collect(Collectors.toSet()));
+        return Arrays.stream(values()).map(FileImageExtensionEnum::getMimeType).collect(Collectors.toUnmodifiableSet());
     }
 
     public static Set<String> allowedExtensions() {
-        return Collections.unmodifiableSet(
-                Arrays.stream(values()).map(FileImageExtensionEnum::getExtension).collect(Collectors.toSet()));
+        return Arrays.stream(values()).map(FileImageExtensionEnum::getExtension).collect(Collectors.toUnmodifiableSet());
     }
 }
