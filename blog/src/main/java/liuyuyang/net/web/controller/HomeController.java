@@ -9,6 +9,7 @@ import org.springframework.web.bind.annotation.*;
 public class HomeController {
     @GetMapping
     public String Home() {
-        return "<h1>Hello AquaX</h1>";
+        return "<h1>Hello AquaX</h1>" +
+                "<h4>Build Version: 2026-08-30 23:59:59</h4>";
     }
 }
