@@ -25,7 +25,7 @@
     </parent>
 
     <properties>
-        <java.version>21</java.version>
+        <java.version>25</java.version>
         <spring-boot.version>4.1.1</spring-boot.version>
         <mybatis-plus.version>3.5.17</mybatis-plus.version>
         <jwt.version>0.13.0</jwt.version>
@@ -34,6 +34,7 @@
         <qiniu.version>7.13.0</qiniu.version>
         <bucket4j.version>8.10.1</bucket4j.version>
         <springdoc.version>3.1.0</springdoc.version>
+        <lombok.version>1.18.46</lombok.version>
     </properties>
 
     <!--配置dependencyManagement锁定依赖的版本-->
@@ -172,6 +173,33 @@
                 <artifactId>bucket4j-core</artifactId>
                 <version>${bucket4j.version}</version>
             </dependency>
+
+            <dependency>
+                <groupId>org.projectlombok</groupId>
+                <artifactId>lombok</artifactId>
+                <version>${lombok.version}</version>
+                <scope>provided</scope>
+            </dependency>
         </dependencies>
     </dependencyManagement>
+
+    <build>
+        <pluginManagement>
+            <plugins>
+                <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-compiler-plugin</artifactId>
+                    <configuration>
+                        <annotationProcessorPaths>
+                            <path>
+                                <groupId>org.projectlombok</groupId>
+                                <artifactId>lombok</artifactId>
+                                <version>${lombok.version}</version>
+                            </path>
+                        </annotationProcessorPaths>
+                    </configuration>
+                </plugin>
+            </plugins>
+        </pluginManagement>
+    </build>
 </project>
