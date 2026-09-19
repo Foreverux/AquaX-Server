@@ -1,7 +1,10 @@
 package liuyuyang.net.vo.file;
 
+import com.fasterxml.jackson.annotation.JsonFormat;
 import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
+
+import java.time.LocalDateTime;
 
 @Data
 @Schema(description = "单个文件元信息")
@@ -21,8 +24,9 @@ public class FileInfoVO {
     @Schema(description = "MIME 类型")
     private String mimeType;
 
-    @Schema(description = "上传时间（毫秒时间戳）")
-    private Long putTime;
+    @Schema(description = "上传时间")
+    @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
+    private LocalDateTime putTime;
 
     @Schema(description = "公开访问 URL")
     private String url;

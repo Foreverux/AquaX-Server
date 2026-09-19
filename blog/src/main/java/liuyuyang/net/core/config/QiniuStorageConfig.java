@@ -29,6 +29,9 @@ import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
 
 import java.io.IOException;
+import java.time.Instant;
+import java.time.LocalDateTime;
+import java.time.ZoneId;
 import java.net.URI;
 import java.net.URISyntaxException;
 import java.util.ArrayList;
@@ -80,10 +83,10 @@ public class QiniuStorageConfig {
 
     /**
      * 七牛 {@code FileInfo.putTime} 为自 Unix 纪元起的 <strong>100 纳秒</strong> 计数；
-     * 转为毫秒时间戳，与 {@code java.util.Date#getTime()}、前端 {@code Date} 一致。
+     * 先转为毫秒时间戳，再转换为系统时区的 {@link LocalDateTime}，统一对外输出日期时间。
      */
-    private static long qiniuPutTimeToEpochMillis(long putTime100ns) {
-        return putTime100ns / 10_000L;
+    private static LocalDateTime qiniuPutTimeToLocalDateTime(long putTime100ns) {
+        return Instant.ofEpochMilli(putTime100ns / 10_000L).atZone(ZoneId.systemDefault()).toLocalDateTime();
     }
 
     public QiniuStorageConfig(EnvConfigService envConfigService) {
@@ -193,7 +196,7 @@ public class QiniuStorageConfig {
     /**
      * 查询单个对象的元信息（stat），入参可为 URL、以 / 开头的路径或纯 key。
      * <p>
-     * 返回的 {@code putTime} 为<strong>毫秒</strong>时间戳（已自七牛 100ns 换算）。
+     * 返回的 {@code putTime} 为上传时间（已自七牛 100ns 换算为 LocalDateTime）。
      */
     public FileInfoVO getFileInfo(String filePath) throws QiniuException {
         QiniuConfig config = getQiniuConfig();
@@ -208,7 +211,7 @@ public class QiniuStorageConfig {
         data.setSize(fileInfo.fsize);
         data.setHash(fileInfo.hash);
         data.setMimeType(fileInfo.mimeType);
-        data.setPutTime(qiniuPutTimeToEpochMillis(fileInfo.putTime));
+        data.setPutTime(qiniuPutTimeToLocalDateTime(fileInfo.putTime));
         data.setUrl(buildPublicUrl(config, key));
         return data;
     }
@@ -220,7 +223,7 @@ public class QiniuStorageConfig {
      * - 过滤 `.keep`（应用内目录占位）；
      * - 过滤 key 以 `/` 结尾的对象（七牛控制台「新建文件夹」产生的目录占位），避免当成文件展示。
      * <p>
-     * 每条结果中的 {@code date} 为上传时间的<strong>毫秒</strong>时间戳。
+     * 每条结果中的 {@code date} 为上传时间（LocalDateTime）。
      */
     public List<FileListItemVO> listFileItems(String dir) throws QiniuException {
         QiniuConfig config = getQiniuConfig();
@@ -263,7 +266,7 @@ public class QiniuStorageConfig {
             data.setName(name);
             data.setSize(item.fsize);
             data.setType(ext);
-            data.setDate(qiniuPutTimeToEpochMillis(item.putTime));
+            data.setDate(qiniuPutTimeToLocalDateTime(item.putTime));
             data.setUrl(buildPublicUrl(config, key));
             result.add(data);
         }
@@ -279,7 +282,7 @@ public class QiniuStorageConfig {
      * 3) 但 `.keep` 不写入 files，不计入 fileCount/totalSize，避免污染业务统计；
      * 4) 七牛控制台「新建文件夹」的 key（以 {@code /} 结尾）只用于补全目录节点，不写入 files、不计入统计。
      * <p>
-     * 树中 file 节点的 {@code date} 为上传时间的毫秒时间戳。
+     * 树中 file 节点的 {@code date} 为上传时间（LocalDateTime）。
      */
     public FileTreeVO listFileTree() throws QiniuException {
         QiniuConfig config = getQiniuConfig();
@@ -467,7 +470,7 @@ public class QiniuStorageConfig {
         return node;
     }
 
-    // 将七牛 FileInfo 转为树中的 file 节点（含 url、扩展名、父级 dir 等）；date 为上传时间的毫秒时间戳。
+    // 将七牛 FileInfo 转为树中的 file 节点（含 url、扩展名、父级 dir 等）；date 为上传时间（LocalDateTime）。
     private FileTreeFileVO createFileNode(FileInfo item, String key, QiniuConfig config) {
         FileTreeFileVO data = new FileTreeFileVO();
         String name = key.contains("/") ? key.substring(key.lastIndexOf('/') + 1) : key;
@@ -483,7 +486,7 @@ public class QiniuStorageConfig {
         data.setName(name);
         data.setDir(key.contains("/") ? key.substring(0, key.lastIndexOf('/')) : "");
         data.setExt(ext);
-        data.setDate(qiniuPutTimeToEpochMillis(item.putTime));
+        data.setDate(qiniuPutTimeToLocalDateTime(item.putTime));
         data.setUrl(buildPublicUrl(config, key));
         return data;
     }
@@ -514,7 +517,7 @@ public class QiniuStorageConfig {
     private void sortTreeNodes(List<FileTreeNodeVO> nodes) {
         for (FileTreeNodeVO node : nodes) {
             node.getChildren().sort(Comparator.comparing(FileTreeNodeVO::getName));
-            node.getFiles().sort((a, b) -> Long.compare(b.getDate(), a.getDate()));
+            node.getFiles().sort((a, b) -> b.getDate().compareTo(a.getDate()));
             sortTreeNodes(node.getChildren());
         }
     }

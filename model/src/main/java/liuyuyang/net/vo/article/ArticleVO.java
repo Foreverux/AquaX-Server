@@ -2,10 +2,12 @@ package liuyuyang.net.vo.article;
 
 import io.swagger.v3.oas.annotations.media.Schema;
 import liuyuyang.net.model.ArticleConfig;
+import com.fasterxml.jackson.annotation.JsonFormat;
 import liuyuyang.net.model.Tag;
 import liuyuyang.net.vo.cate.CateVO;
 import lombok.Data;
 
+import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
@@ -63,6 +65,7 @@ public class ArticleVO {
     @JsonInclude(JsonInclude.Include.NON_NULL)
     private Map<String, Object> next;
 
-    @Schema(description = "创建时间", example = "1723533206613", requiredMode = Schema.RequiredMode.REQUIRED)
-    private Long createTime;
+    @Schema(description = "创建时间", example = "2024-08-13 12:00:00", requiredMode = Schema.RequiredMode.REQUIRED)
+    @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
+    private LocalDateTime createTime;
 }

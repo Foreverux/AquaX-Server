@@ -8,6 +8,7 @@ import com.baomidou.mybatisplus.spring.service.impl.ServiceImpl;
 import liuyuyang.net.enums.article.ArticleStatusEnum;
 import liuyuyang.net.core.execption.CustomException;
 import liuyuyang.net.core.utils.CommonUtils;
+import liuyuyang.net.core.utils.TimeUtils;
 import liuyuyang.net.dto.article.ArticleFormDTO;
 import liuyuyang.net.model.*;
 import liuyuyang.net.dto.PageDTO;
@@ -75,13 +76,15 @@ public class ArticleServiceImpl extends ServiceImpl<ArticleMapper, Article> impl
             queryWrapper.like(Article::getTitle, "%" + articleFilterDTO.getTitle() + "%");
         }
 
-        // 根据开始与结束时间过滤
+        // 根据开始与结束时间过滤（日期字符串统一转 LocalDateTime 后与 DATETIME 列比较）
         if (articleFilterDTO.getStartDate() != null && articleFilterDTO.getEndDate() != null) {
-            queryWrapper.between(Article::getCreateTime, articleFilterDTO.getStartDate(), articleFilterDTO.getEndDate());
+            queryWrapper.between(Article::getCreateTime,
+                    TimeUtils.parseDateTime(articleFilterDTO.getStartDate()),
+                    TimeUtils.parseDateTime(articleFilterDTO.getEndDate()));
         } else if (articleFilterDTO.getStartDate() != null) {
-            queryWrapper.ge(Article::getCreateTime, articleFilterDTO.getStartDate());
+            queryWrapper.ge(Article::getCreateTime, TimeUtils.parseDateTime(articleFilterDTO.getStartDate()));
         } else if (articleFilterDTO.getEndDate() != null) {
-            queryWrapper.le(Article::getCreateTime, articleFilterDTO.getEndDate());
+            queryWrapper.le(Article::getCreateTime, TimeUtils.parseDateTime(articleFilterDTO.getEndDate()));
         }
         return queryWrapper;
     }
@@ -271,7 +274,7 @@ public class ArticleServiceImpl extends ServiceImpl<ArticleMapper, Article> impl
         }
 
         // 获取当前文章的创建时间
-        Long createTime = data.getCreateTime();
+        LocalDateTime createTime = data.getCreateTime();
 
         // 查询上一篇文章
         LambdaQueryWrapper<Article> prevQueryWrapper = new LambdaQueryWrapper<>();
@@ -877,7 +880,7 @@ public class ArticleServiceImpl extends ServiceImpl<ArticleMapper, Article> impl
             article.setTitle(title);
             article.setDescription(description);
             article.setContent(articleContent.toString().trim());
-            article.setCreateTime(System.currentTimeMillis());
+            article.setCreateTime(LocalDateTime.now());
 
             // 设置默认分类（这里假设使用 ID 为 1 的分类）
             article.setCateIds(Collections.singletonList(1));

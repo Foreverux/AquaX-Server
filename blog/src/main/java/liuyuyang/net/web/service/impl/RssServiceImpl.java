@@ -27,6 +27,7 @@ import java.io.InputStream;
 import java.net.ConnectException;
 import java.net.HttpURLConnection;
 import java.net.URL;
+import java.time.ZoneId;
 import java.util.*;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.ConcurrentHashMap;
@@ -90,7 +91,7 @@ public class RssServiceImpl implements RssService {
                             rss.setTitle(data.getTitle());
                             rss.setDescription(data.getDescription() != null ? data.getDescription().getValue() : "");
                             rss.setUrl(data.getLink());
-                            rss.setCreateTime(data.getPublishedDate().getTime());
+                            rss.setCreateTime(data.getPublishedDate().toInstant().atZone(ZoneId.systemDefault()).toLocalDateTime());
                             return rss;
                         })
                         .collect(Collectors.toList());
@@ -128,7 +129,7 @@ public class RssServiceImpl implements RssService {
 
         // 按发布时间降序排序后返回（新的在前）
         List<Rss> list = rssList.stream()
-                .sorted(Comparator.comparingLong(Rss::getCreateTime).reversed())
+                .sorted(Comparator.comparing(Rss::getCreateTime).reversed())
                 .collect(Collectors.toList());
 
         return commonUtils.paginate(pageDTO, list);

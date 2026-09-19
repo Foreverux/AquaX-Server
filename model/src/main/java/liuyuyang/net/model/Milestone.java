@@ -5,6 +5,7 @@ import com.baomidou.mybatisplus.annotation.TableField;
 import com.baomidou.mybatisplus.annotation.TableId;
 import com.baomidou.mybatisplus.annotation.TableName;
 import com.baomidou.mybatisplus.extension.handlers.JacksonTypeHandler;
+import com.fasterxml.jackson.annotation.JsonFormat;
 import io.swagger.v3.oas.annotations.media.Schema;
 import liuyuyang.net.validation.ValidationGroups;
 import lombok.Data;
@@ -12,6 +13,7 @@ import lombok.Data;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
+import java.time.LocalDateTime;
 import java.util.List;
 
 @Data
@@ -21,9 +23,10 @@ public class Milestone {
  @NotNull(message = "ID不能为空", groups = ValidationGroups.Update.class)
  private Integer id;
 
- @Schema(description = "事件时间戳", example = "1063555200000", requiredMode = Schema.RequiredMode.REQUIRED)
+ @Schema(description = "事件时间", example = "2024-08-13 12:00:00", requiredMode = Schema.RequiredMode.REQUIRED)
  @NotNull(message = "事件时间不能为空", groups = {ValidationGroups.Create.class, ValidationGroups.Update.class})
- private Long eventDate;
+ @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
+ private LocalDateTime eventDate;
 
  @Schema(description = "标题", example = "降生于世", requiredMode = Schema.RequiredMode.REQUIRED)
  @NotBlank(message = "标题不能为空", groups = {ValidationGroups.Create.class, ValidationGroups.Update.class})

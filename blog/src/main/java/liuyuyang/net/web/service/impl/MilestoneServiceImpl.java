@@ -17,7 +17,7 @@ import org.springframework.util.StringUtils;
 
 import jakarta.annotation.Resource;
 import java.time.LocalDate;
-import java.time.ZoneId;
+import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;
@@ -80,8 +80,8 @@ public class MilestoneServiceImpl extends ServiceImpl<MilestoneMapper, Milestone
  }
  if (StringUtils.hasText(milestoneFilterDTO.getYear())) {
  int year = Integer.parseInt(milestoneFilterDTO.getYear());
- long start = LocalDate.of(year,1,1).atStartOfDay(ZoneId.systemDefault()).toInstant().toEpochMilli();
- long end = LocalDate.of(year +1,1,1).atStartOfDay(ZoneId.systemDefault()).toInstant().toEpochMilli();
+ LocalDateTime start = LocalDate.of(year,1,1).atStartOfDay();
+ LocalDateTime end = LocalDate.of(year +1,1,1).atStartOfDay();
  queryWrapper.ge(Milestone::getEventDate, start).lt(Milestone::getEventDate, end);
  }
  }

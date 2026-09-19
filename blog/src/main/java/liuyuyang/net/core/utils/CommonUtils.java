@@ -104,13 +104,15 @@ public class CommonUtils {
         QueryWrapper<T> queryWrapper = new QueryWrapper<>();
         queryWrapper.orderByDesc("create_time");
 
-        // 根据开始与结束时间过滤
+        // 根据开始与结束时间过滤（日期字符串统一转 LocalDateTime 后与 DATETIME 列比较）
         if (filterDTO.getStartDate() != null && filterDTO.getEndDate() != null) {
-            queryWrapper.between("create_time", filterDTO.getStartDate(), filterDTO.getEndDate());
+            queryWrapper.between("create_time",
+                    TimeUtils.parseDateTime(filterDTO.getStartDate()),
+                    TimeUtils.parseDateTime(filterDTO.getEndDate()));
         } else if (filterDTO.getStartDate() != null) {
-            queryWrapper.ge("create_time", filterDTO.getStartDate());
+            queryWrapper.ge("create_time", TimeUtils.parseDateTime(filterDTO.getStartDate()));
         } else if (filterDTO.getEndDate() != null) {
-            queryWrapper.le("create_time", filterDTO.getEndDate());
+            queryWrapper.le("create_time", TimeUtils.parseDateTime(filterDTO.getEndDate()));
         }
 
         return queryWrapper;
